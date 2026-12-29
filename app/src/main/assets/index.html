@@ -1,57 +1,77 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <meta name="theme-color" content="#111111">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BomiumTube</title>
-
-    <style>
-        body {
-            margin: 0;
-            background: #111;
-            color: white;
-            font-family: Arial, sans-serif;
-        }
-
-        header {
-            padding: 16px;
-            background: #1b1b1b;
-            font-size: 22px;
-            font-weight: bold;
-        }
-
-        main {
-            padding: 18px;
-            text-align: center;
-        }
-
-        .welcome {
-            margin-top: 50px;
-            color: #aaa;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <header>
-        BomiumTube
+    <!-- 1. TOPO FIXO -->
+    <header class="topo">
+        <div class="linha-superior">
+            <div class="marca">
+                <span class="icone-slot">[LOGO]</span>
+                <span>BomiumTube</span>
+            </div>
+            <div class="acoes-topo">
+                <button class="btn-icone">[CAST]</button>
+                <button class="btn-icone">[LUPA]</button>
+            </div>
+        </div>
+
+        <!-- 2. BARRA DE CATEGORIAS (CHIPS) -->
+        <nav class="barra-chips">
+            <button class="chip-bussola">[🧭]</button>
+            <button class="chip ativo">Tudo</button>
+            <button class="chip">Podcasts</button>
+            <button class="chip">Notícias</button>
+            <button class="chip">Telefones</button>
+            <button class="chip">Enviados recentemente</button>
+        </nav>
     </header>
 
-    <main>
-        <h2>Bem-vindo ao BomiumTube!</h2>
+    <!-- 3. ÁREA DO FEED -->
+    <main class="feed">
+        <!-- Modelo de 1 Card de Vídeo -->
+        <article class="card-video">
+            <div class="caixa-thumb">
+                <!-- Sua imagem 16:9 entra aqui -->
+                <div class="thumb-vazia">Thumbnail 16:9</div>
+                <span class="tempo-video">28:26</span>
+            </div>
 
-        <p class="welcome">
-            Nosso aplicativo está começando.
-        </p>
+            <div class="info-video">
+                <div class="avatar-canal">AV</div>
+                <div class="textos-video">
+                    <h3>Título do vídeo em até duas linhas igual ao layout</h3>
+                    <p>Nome do Canal · 6,4 mil visualizações · há 42 minutos</p>
+                </div>
+                <button class="btn-tres-pontos">[⋮]</button>
+            </div>
+        </article>
     </main>
+
+    <!-- 4. BARRA INFERIOR FIXA -->
+    <nav class="barra-inferior">
+        <button class="item-nav">
+            <span>[🏠]</span>
+            <small>Início</small>
+        </button>
+        <button class="item-nav">
+            <span>[📺]</span>
+            <small>Inscrições</small>
+        </button>
+        <button class="item-nav">
+            <span>[🔔]</span>
+            <small>Notificações</small>
+        </button>
+        <button class="item-nav">
+            <span>[👤]</span>
+            <small>Você</small>
+        </button>
+    </nav>
 
 </body>
 </html>
