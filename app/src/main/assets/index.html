@@ -1,77 +1,438 @@
+
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BomiumTube</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>BomiumTube</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #ffffff;
+    color: #0f0f0f;
+    font-family: Roboto, Arial, sans-serif;
+    padding-bottom: 65px;
+}
+
+button {
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.topbar {
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    background: #fff;
+}
+
+.brand-icon {
+    width: 34px;
+    height: 24px;
+    background: #f00020;
+    border-radius: 7px;
+    position: relative;
+}
+
+.brand-icon:after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 13px;
+    border-left: 11px solid white;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.action-button {
+    font-size: 23px;
+    padding: 4px;
+}
+
+.avatar-small {
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    background: #567cbd;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.categories {
+    display: flex;
+    overflow-x: auto;
+    gap: 9px;
+    padding: 11px 13px;
+    scrollbar-width: none;
+    border-bottom: 1px solid #eee;
+}
+
+.categories::-webkit-scrollbar {
+    display: none;
+}
+
+.category {
+    flex-shrink: 0;
+    background: #f2f2f2;
+    padding: 8px 13px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.category.active {
+    background: #0f0f0f;
+    color: white;
+}
+
+.video-card {
+    margin-bottom: 19px;
+}
+
+.thumbnail {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #dedede;
+    position: relative;
+    overflow: hidden;
+}
+
+.thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.duration {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    background: rgba(0,0,0,.85);
+    color: white;
+    padding: 3px 5px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.video-info {
+    display: flex;
+    padding: 11px 13px 0;
+    gap: 11px;
+}
+
+.channel-avatar {
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: #d5d5d5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.video-description {
+    flex: 1;
+    min-width: 0;
+}
+
+.video-title {
+    font-size: 15px;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+.video-meta {
+    font-size: 12px;
+    color: #606060;
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+.more {
+    font-size: 21px;
+    padding: 0 4px;
+}
+
+.bottom-nav {
+    height: 62px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 10;
+}
+
+.nav-item {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+}
+
+.nav-icon {
+    font-size: 22px;
+    line-height: 1;
+}
+
+.nav-item.active {
+    font-weight: bold;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.search-panel {
+    display: none;
+    padding: 10px 14px;
+}
+
+.search-panel.visible {
+    display: block;
+}
+
+.search-panel input {
+    width: 100%;
+    height: 40px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    padding: 0 14px;
+    font-size: 15px;
+}
+
+.empty {
+    padding: 45px 20px;
+    text-align: center;
+    color: #777;
+}
+</style>
 </head>
+
 <body>
 
-    <!-- 1. TOPO FIXO -->
-    <header class="topo">
-        <div class="linha-superior">
-            <div class="marca">
-                <span class="icone-slot">[LOGO]</span>
-                <span>BomiumTube</span>
-            </div>
-            <div class="acoes-topo">
-                <button class="btn-icone">[CAST]</button>
-                <button class="btn-icone">[LUPA]</button>
-            </div>
+<header class="topbar">
+    <div class="brand-icon"></div>
+
+    <div class="actions">
+        <button class="action-button" aria-label="Create">⊕</button>
+        <button class="action-button" id="searchButton"
+            aria-label="Search">⌕</button>
+        <div class="avatar-small">B</div>
+    </div>
+</header>
+
+<div class="search-panel" id="searchPanel">
+    <input id="searchInput" type="search"
+        placeholder="Search">
+</div>
+
+<main>
+
+<section class="page active" id="homePage">
+
+    <div class="categories">
+        <button class="category active">All</button>
+        <button class="category">Music</button>
+        <button class="category">Gaming</button>
+        <button class="category">Technology</button>
+        <button class="category">Podcasts</button>
+        <button class="category">Live</button>
+    </div>
+
+    <div class="video-card">
+        <div class="thumbnail">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900"
+                alt="Computer workspace">
+            <span class="duration">12:48</span>
         </div>
 
-        <!-- 2. BARRA DE CATEGORIAS (CHIPS) -->
-        <nav class="barra-chips">
-            <button class="chip-bussola">[🧭]</button>
-            <button class="chip ativo">Tudo</button>
-            <button class="chip">Podcasts</button>
-            <button class="chip">Notícias</button>
-            <button class="chip">Telefones</button>
-            <button class="chip">Enviados recentemente</button>
-        </nav>
-    </header>
-
-    <!-- 3. ÁREA DO FEED -->
-    <main class="feed">
-        <!-- Modelo de 1 Card de Vídeo -->
-        <article class="card-video">
-            <div class="caixa-thumb">
-                <!-- Sua imagem 16:9 entra aqui -->
-                <div class="thumb-vazia">Thumbnail 16:9</div>
-                <span class="tempo-video">28:26</span>
-            </div>
-
-            <div class="info-video">
-                <div class="avatar-canal">AV</div>
-                <div class="textos-video">
-                    <h3>Título do vídeo em até duas linhas igual ao layout</h3>
-                    <p>Nome do Canal · 6,4 mil visualizações · há 42 minutos</p>
+        <div class="video-info">
+            <div class="channel-avatar">T</div>
+            <div class="video-description">
+                <div class="video-title">
+                    The future of technology is changing everything
                 </div>
-                <button class="btn-tres-pontos">[⋮]</button>
+                <div class="video-meta">
+                    Tech Channel · 125K views · 2 days ago
+                </div>
             </div>
-        </article>
-    </main>
+            <button class="more">⋮</button>
+        </div>
+    </div>
 
-    <!-- 4. BARRA INFERIOR FIXA -->
-    <nav class="barra-inferior">
-        <button class="item-nav">
-            <span>[🏠]</span>
-            <small>Início</small>
-        </button>
-        <button class="item-nav">
-            <span>[📺]</span>
-            <small>Inscrições</small>
-        </button>
-        <button class="item-nav">
-            <span>[🔔]</span>
-            <small>Notificações</small>
-        </button>
-        <button class="item-nav">
-            <span>[👤]</span>
-            <small>Você</small>
-        </button>
-    </nav>
+    <div class="video-card">
+        <div class="thumbnail">
+            <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=900"
+                alt="Music performance">
+            <span class="duration">8:32</span>
+        </div>
+
+        <div class="video-info">
+            <div class="channel-avatar">M</div>
+            <div class="video-description">
+                <div class="video-title">
+                    An incredible musical performance
+                </div>
+                <div class="video-meta">
+                    Music World · 82K views · 1 week ago
+                </div>
+            </div>
+            <button class="more">⋮</button>
+        </div>
+    </div>
+
+    <div class="video-card">
+        <div class="thumbnail">
+            <img src="https://images.unsplash.com/photo-1547394765-185e1e68f34e?w=900"
+                alt="Gaming setup">
+            <span class="duration">19:05</span>
+        </div>
+
+        <div class="video-info">
+            <div class="channel-avatar">G</div>
+            <div class="video-description">
+                <div class="video-title">
+                    Gaming setup: building the perfect desk
+                </div>
+                <div class="video-meta">
+                    Gaming Zone · 45K views · 3 days ago
+                </div>
+            </div>
+            <button class="more">⋮</button>
+        </div>
+    </div>
+
+</section>
+
+<section class="page" id="shortsPage">
+    <div class="empty">Shorts will appear here.</div>
+</section>
+
+<section class="page" id="createPage">
+    <div class="empty">Create and upload videos.</div>
+</section>
+
+<section class="page" id="subscriptionsPage">
+    <div class="empty">Your subscriptions will appear here.</div>
+</section>
+
+<section class="page" id="youPage">
+    <div class="empty">Your profile and library.</div>
+</section>
+
+</main>
+
+<nav class="bottom-nav">
+
+<button class="nav-item active" data-page="homePage">
+    <span class="nav-icon">⌂</span>
+    Home
+</button>
+
+<button class="nav-item" data-page="shortsPage">
+    <span class="nav-icon">▣</span>
+    Shorts
+</button>
+
+<button class="nav-item" data-page="createPage">
+    <span class="nav-icon">⊕</span>
+    Create
+</button>
+
+<button class="nav-item" data-page="subscriptionsPage">
+    <span class="nav-icon">▤</span>
+    Subscriptions
+</button>
+
+<button class="nav-item" data-page="youPage">
+    <span class="nav-icon">◉</span>
+    You
+</button>
+
+</nav>
+
+<script>
+(function() {
+
+    var buttons = document.querySelectorAll(".nav-item");
+    var pages = document.querySelectorAll(".page");
+
+    for (var i = 0; i < buttons.length; i++) {
+        buttons[i].onclick = function() {
+            var target = this.getAttribute("data-page");
+
+            for (var j = 0; j < pages.length; j++) {
+                pages[j].className = "page";
+                if (pages[j].id === target) {
+                    pages[j].className = "page active";
+                }
+            }
+
+            for (var k = 0; k < buttons.length; k++) {
+                buttons[k].className = "nav-item";
+            }
+
+            this.className = "nav-item active";
+        };
+    }
+
+    var searchButton = document.getElementById("searchButton");
+    var searchPanel = document.getElementById("searchPanel");
+
+    searchButton.onclick = function() {
+        if (searchPanel.className.indexOf("visible") === -1) {
+            searchPanel.className = "search-panel visible";
+        } else {
+            searchPanel.className = "search-panel";
+        }
+    };
+
+    var categories = document.querySelectorAll(".category");
+
+    for (var c = 0; c < categories.length; c++) {
+        categories[c].onclick = function() {
+            for (var x = 0; x < categories.length; x++) {
+                categories[x].className = "category";
+            }
+            this.className = "category active";
+        };
+    }
+
+}());
+</script>
 
 </body>
 </html>
